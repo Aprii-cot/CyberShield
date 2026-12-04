@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | URL Security Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CyberShield</h1>
+        <p>Check before you click.</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Phishing URL Detection</h2>
+
+            <p>
+                Analyse suspicious URLs and identify
+                potential security threats.
+            </p>
+
+            
+<form action="/scan" method="POST">
+
+    <label for="url">Enter website URL</label>
+
+    <input
+    type="text"
+    id="url"
+    name="url"
+    placeholder="https://example.com"
+    value="{{ scanned_url or '' }}"
+    required
+>
+
+    <button type="submit">Scan URL</button>
+
+
+</form>
+</section>
+
+{% if error %}
+
+<section class="results">
+    <h2>Invalid URL</h2>
+    <p>{{ error }}</p>
+</section>
+
+{% elif result %}
+
+<section class="results">
+
+    <h2>Scan Results</h2>
+
+    <p>Scanned URL: {{ scanned_url }}</p>
+
+<h3>Risk Score: {{ result.score }}/100</h3>
+
+<div class="risk-bar">
+    <div
+        class="risk-fill {{ result.level|lower }}"
+        style="width: {{ result.score }}%;"
+    ></div>
+</div>
+<h3>
+    Risk Level:
+    <span class="risk-badge {{ result.level|lower }}">
+        {{ result.level }}
+    </span>
+</h3>
+    <h3>Detected Warnings:</h3>
+
+    {% if result.warnings %}
+
+        <ul>
+            {% for warning in result.warnings %}
+                <li>{{ warning }}</li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+
+        <p>No suspicious indicators were detected.</p>
+
+    {% endif %}
+
+</section>
+
+{% endif %}
+
+<!-- SCAN HISTORY -->
+
+<section class="results">
+
+    <h2>Scan History</h2>
+
+    {% if history %}
+
+        <form action="/clear-history" method="POST">
+            <button type="submit" class="clear-button">
+                Clear History
+            </button>
+        </form>
+
+        <ul class="history-list">
+
+            {% for item in history|reverse %}
+
+                <li>
+                    <p><strong>URL:</strong> {{ item.url }}</p>
+                    <p><strong>Risk Score:</strong> {{ item.score }}/100</p>
+                    <p><strong>Risk Level:</strong> {{ item.level }}</p>
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% else %}
+
+        <p>No scan history available yet.</p>
+
+    {% endif %}
+
+</section>
+</main>
+</body>
+</html>
