@@ -4,6 +4,17 @@ CyberShield is a rule-based web application built with Python and Flask that ana
 
 It calculates a risk score based on URL characteristics and displays a risk level to help users assess potentially unsafe links.
 
+## Application Screenshots
+
+### Main Interface
+![CyberShield Main Interface](screenshots/Screenshot_3.png)
+
+### Scan Results
+![CyberShield Scan Results](screenshots/Screenshot_4.png)
+
+### Scan History
+![CyberShield Scan History](screenshots/Screenshot_5.png)
+
 ## Features
 
 - URL input and scanning
